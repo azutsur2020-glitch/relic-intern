@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HONNE｜本音から、似合う一着を</title>
+<style>
+:root{
+  --page:#FFFFFF; --surface:#FFFFFF; --soft:#E8F1EC; --green:#2E6B4F;
+  --text:#1E3D2F; --muted:#5E7268; --gold:#D9A93B; --line:#CFDDD5; --on-green:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --page:#0F1D16; --surface:#16271F; --soft:#1F3A2D; --green:#5BAA82;
+    --text:#E6F0EA; --muted:#A3B8AC; --gold:#E6BC5C; --line:#2C4A3B; --on-green:#0F1D16;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  background:var(--page);color:var(--text);line-height:1.75;min-height:100vh}
+.app{max-width:440px;margin:0 auto;padding:20px 22px 40px;min-height:100vh;display:flex;flex-direction:column}
+/* touchline progress: the pitch's white line, filled in green as you go */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mini{font-weight:800;letter-spacing:.12em;color:var(--green);font-size:18px}
+.back{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:6px 0}
+.track{display:flex;gap:6px;margin-bottom:26px}
+.track span{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.track span.on{background:var(--green)}
+.screen{display:none;flex:1;flex-direction:column;gap:16px}
+.screen.active{display:flex}
+h1{font-size:24px;line-height:1.45}
+.lead{color:var(--muted);font-size:14px}
+label.f{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.opt{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+select,input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--text);
+  background:var(--soft);border:1px solid transparent;border-radius:12px;padding:12px 14px}
+textarea{min-height:130px;resize:vertical;line-height:1.7}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.unit{position:relative}
+.unit::after{content:"cm";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;
+  padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.btn{margin-top:auto;background:var(--green);color:var(--on-green);border:none;border-radius:999px;
+  padding:15px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--green);border:1.5px solid var(--green);margin-top:10px}
+button:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:12px;color:var(--muted)}
+/* welcome */
+.welcome{justify-content:center;text-align:center;padding-top:8vh}
+.wm{font-size:56px;font-weight:800;letter-spacing:.14em;color:var(--green);line-height:1}
+.chalk{display:block;height:4px;width:72px;background:var(--gold);margin:18px auto 22px;border-radius:2px}
+.welcome h1{font-size:26px}
+@media (prefers-reduced-motion:no-preference){
+  .welcome.active .chalk{animation:draw 1.1s ease-out both}
+  @keyframes draw{from{width:0}to{width:72px}}
+  .result-in{animation:rise .5s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+/* loading */
+.loading{justify-content:center;align-items:center;text-align:center}
+.dribble{width:120px;height:4px;background:var(--line);border-radius:2px;overflow:hidden;position:relative;margin:18px auto}
+.dribble i{position:absolute;left:0;top:0;height:100%;width:40px;background:var(--green);border-radius:2px;animation:run 1.2s ease-in-out infinite alternate}
+@keyframes run{to{left:80px}}
+/* result */
+.praise{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:14px}
+.item{border-bottom:1px solid var(--line);padding:12px 0}
+.item b{display:block;color:var(--green);font-size:15px;margin-bottom:2px}
+.item p{font-size:14px}
+.why{border-top:2px solid var(--gold);padding-top:12px;font-size:14px}
+.why b,.beyond b{display:block;font-size:13px;margin-bottom:2px}
+.beyond{font-size:14px;color:var(--muted)}
+.error{background:var(--soft);border-radius:12px;padding:14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top" id="top" hidden>
+    <button class="back" id="backBtn" type="button">戻る</button>
+    <span class="mini">HONNE</span>
+    <span style="width:32px"></span>
+  </div>
+  <div class="track" id="track" hidden><span></span><span></span><span></span></div>
+
+  <!-- 0: welcome -->
+  <section class="screen welcome active" data-step="0">
+    <div class="wm">HONNE</div>
+    <span class="chalk"></span>
+    <h1>仕方ないで<br>終わらせない。</h1>
+    <p class="lead">あなたの身体と本音から、<br>似合うスーツを一緒に見つけます。</p>
+    <button class="btn" type="button" data-go="1" style="margin-top:40px">はじめる</button>
+    <p class="note">入力した内容は保存しません。提案を作るためだけに使います。</p>
+  </section>
+
+  <!-- 1: about you -->
+  <section class="screen" data-step="1">
+    <h1>あなたのことを教えてください</h1>
+    <div>
+      <label class="f" for="sport">競技</label>
+      <select id="sport">
+        <option>サッカー</option><option>バスケットボール</option><option>バレーボール</option>
+        <option>ラグビー</option><option>陸上（短距離・跳躍）</option><option>陸上（中長距離）</option>
+        <option>水泳</option><option>ソフトボール</option><option>ハンドボール</option>
+        <option>柔道・レスリング</option><option>ボート・カヌー</option><option>その他</option>
+      </select>
+    </div>
+    <div>
+      <label class="f" for="scene">スーツを着る場面</label>
+      <select id="scene">
+        <option>遠征の移動着</option><option>会見・式典</option><option>就職活動</option><option>普段の通学・仕事</option>
+      </select>
+    </div>
+    <div>
+      <label class="f">サイズ<span class="opt">わかる項目だけでOK</span></label>
+      <div class="grid">
+        <div><label class="note" for="height">身長</label><div class="unit"><input id="height" type="number" inputmode="decimal" placeholder="160"></div></div>
+        <div><label class="note" for="shoulder">肩幅</label><div class="unit"><input id="shoulder" type="number" inputmode="decimal" placeholder="40"></div></div>
+        <div><label class="note" for="waist">ウエスト</label><div class="unit"><input id="waist" type="number" inputmode="decimal" placeholder="66"></div></div>
+        <div><label class="note" for="thigh">太もも</label><div class="unit"><input id="thigh" type="number" inputmode="decimal" placeholder="56"></div></div>
+      </div>
+    </div>
+    <button class="btn" type="button" data-go="2">次へ</button>
+  </section>
+
+  <!-- 2: honne -->
+  <section class="screen" data-step="2">
+    <h1>本音を教えてください</h1>
+    <p class="lead">気になること、なりたい自分。選ぶだけでも、書くだけでも大丈夫です。</p>
+    <div class="chips" id="chips"></div>
+    <div>
+      <label class="f" for="memo">自由に書く<span class="opt">任意</span></label>
+      <textarea id="memo" maxlength="400" placeholder="例：会見の写真で肩ががっしり見えるのが気になる。でも窮屈なのは苦手で、バス移動でも楽に座れるのがいい。"></textarea>
+    </div>
+    <button class="btn" type="button" id="submitBtn" disabled>本音を伝える</button>
+  </section>
+
+  <!-- 3: loading -->
+  <section class="screen loading" data-step="3">
+    <div class="dribble"><i></i></div>
+    <p>あなたの本音を読んでいます</p>
+  </section>
+
+  <!-- 4: result -->
+  <section class="screen" data-step="4">
+    <h1>あなたへの提案</h1>
+    <div id="result"></div>
+    <button class="btn" type="button" id="restartBtn">もう一度ためす</button>
+  </section>
+</div>
+
+<script>
+const CHIPS = ["肩幅をすっきり見せたい","太ももが入るパンツがいい","動きやすさ重視","華奢に見せたい",
+  "筋肉を活かしてかっこよく","窮屈なのは苦手","写真映えしたい","スーツ以外の服も知りたい"];
+const picked = new Set();
+const chipsEl = document.getElementById('chips');
+const memo = document.getElementById('memo');
+const submitBtn = document.getElementById('submitBtn');
+
+CHIPS.forEach(t=>{
+  const b=document.createElement('button');
+  b.type='button'; b.className='chip'; b.textContent=t; b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{ picked.has(t)?picked.delete(t):picked.add(t);
+    b.setAttribute('aria-pressed',picked.has(t)); updateSubmit(); };
+  chipsEl.appendChild(b);
+});
+memo.addEventListener('input',updateSubmit);
+function updateSubmit(){ submitBtn.disabled = picked.size===0 && memo.value.trim()===''; }
+
+let current=0;
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',+s.dataset.step===n));
+  current=n;
+  const showNav = n>=1 && n!==3;
+  document.getElementById('top').hidden=!showNav;
+  document.getElementById('track').hidden=!showNav;
+  document.getElementById('backBtn').style.visibility = (n===1||n===2)?'visible':'hidden';
+  const filled = n===1?1:n===2?2:3;
+  document.querySelectorAll('#track span').forEach((s,i)=>s.classList.toggle('on',i<filled));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+document.getElementById('backBtn').onclick=()=>go(current-1);
+document.getElementById('restartBtn').onclick=()=>go(2);
+
+const SYSTEM = `あなたは「HONNE」のスーツアドバイザーです。HONNEは女子アスリートが体型と本音から似合うスーツを見つけるサービスです。
+ルール：
+- 言葉づかいはフランクだけど丁寧に。上から目線にしない。
+- 身体を欠点として扱わない。筋肉は練習の証として肯定する。
+- 「華奢が正解」という価値観を押しつけない。なりたい姿は本人が決める。本人が華奢に見せたいと言えば、服の工夫でかなえる提案をする。
+- 減量・食事・体型を変える助言は絶対にしない。服の選び方だけを提案する。
+- 体型を他人や平均と比べない。
+- 型（シルエット）、補正のポイント、生地、色を、本人の本音と結びつけて具体的に。
+出力はJSONのみ。前置きやコードブロックは書かない。形式：
+{"praise":"本人の身体や競技への肯定の一言（60字以内）",
+ "items":[{"part":"ジャケット","advice":"..."},{"part":"パンツ","advice":"..."},{"part":"生地","advice":"..."},{"part":"色","advice":"..."}],
+ "why":"似合う理由。本人の本音の言葉に触れて（100字以内）",
+ "beyond":"スーツ以外の普段の服選びのヒント（60字以内）"}
+各adviceは70字以内。`;
+
+submitBtn.onclick = async ()=>{
+  const v=id=>document.getElementById(id).value.trim();
+  const sizes=[["身長",v('height')],["肩幅",v('shoulder')],["ウエスト",v('waist')],["太もも",v('thigh')]]
+    .filter(([,x])=>x).map(([k,x])=>`${k}${x}cm`).join("、") || "未入力";
+  const user = `競技：${v('sport')}\n着る場面：${v('scene')}\nサイズ：${sizes}\n選んだ本音：${[...picked].join("、")||"なし"}\n自由記述：${memo.value.trim()||"なし"}`;
+  go(3);
+  try{
+    const res = await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:SYSTEM,
+        messages:[{role:"user",content:user}]})
+    });
+    const data = await res.json();
+    const text = (data.content||[]).map(i=>i.text||"").join("\n").replace(/```json|```/g,"").trim();
+    render(JSON.parse(text));
+  }catch(e){
+    console.error(e);
+    renderError();
+  }
+  go(4);
+};
+
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function render(r){
+  const box=document.getElementById('result'); box.innerHTML=''; box.className='result-in';
+  if(r.praise) box.appendChild(el('div','praise',r.praise));
+  (r.items||[]).forEach(it=>{const d=el('div','item');d.appendChild(el('b',null,it.part));d.appendChild(el('p',null,it.advice));box.appendChild(d);});
+  if(r.why){const d=el('div','why');d.appendChild(el('b',null,'似合う理由'));d.appendChild(el('p',null,r.why));box.appendChild(d);}
+  if(r.beyond){const d=el('div','beyond');d.style.marginTop='12px';d.appendChild(el('b',null,'普段の服でも'));d.appendChild(el('p',null,r.beyond));box.appendChild(d);}
+}
+function renderError(){
+  const box=document.getElementById('result'); box.innerHTML='';
+  box.appendChild(el('div','error','提案を作れませんでした。通信状況を確認して、「もう一度ためす」から本音を送り直してください。'));
+}
+</script>
+</body>
+</html>

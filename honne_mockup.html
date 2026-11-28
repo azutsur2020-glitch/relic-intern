@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HONNE プロダクトイメージ</title>
+<style>
+:root{
+  --page:#F3F6F4;
+  --surface:#FFFFFF;
+  --soft:#E8F1EC;
+  --green:#2E6B4F;
+  --text:#1E3D2F;
+  --muted:#5E7268;
+  --gold:#D9A93B;
+  --line:#CFDDD5;
+  --on-green:#FFFFFF;
+  --frame:#1E3D2F;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --page:#0F1D16;
+    --surface:#16271F;
+    --soft:#1F3A2D;
+    --green:#5BAA82;
+    --text:#E6F0EA;
+    --muted:#A3B8AC;
+    --gold:#E6BC5C;
+    --line:#2C4A3B;
+    --on-green:#0F1D16;
+    --frame:#33533F;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  background:var(--page);color:var(--text);line-height:1.7;
+}
+header{max-width:1200px;margin:0 auto;padding:56px 24px 24px}
+.wordmark{font-size:clamp(48px,8vw,88px);font-weight:800;letter-spacing:.12em;color:var(--green);line-height:1}
+.chalk{display:block;height:4px;width:120px;background:var(--gold);margin:18px 0 22px;border-radius:2px}
+.vision{max-width:40em;font-size:17px;color:var(--text)}
+.slogan{margin-top:8px;color:var(--muted);font-size:15px}
+.screens{max-width:1200px;margin:0 auto;padding:24px 24px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px}
+figure{display:flex;flex-direction:column;align-items:center}
+.phone{width:260px;height:540px;border-radius:36px;border:10px solid var(--frame);background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.bar{height:26px;display:flex;justify-content:center;align-items:center}
+.bar span{width:70px;height:6px;border-radius:3px;background:var(--line)}
+.screen{flex:1;padding:14px 18px 18px;display:flex;flex-direction:column;gap:12px;font-size:13px}
+figcaption{margin-top:14px;max-width:260px;font-size:14px;color:var(--muted)}
+figcaption strong{color:var(--text);display:block;font-size:15px}
+.btn{margin-top:auto;background:var(--green);color:var(--on-green);border:none;border-radius:999px;padding:12px;font-size:14px;font-weight:700;text-align:center}
+h2{font-size:18px;line-height:1.4}
+.sub{color:var(--muted);font-size:12px}
+/* screen 1 */
+.welcome{justify-content:center;text-align:center}
+.welcome .wm{font-size:40px;font-weight:800;letter-spacing:.12em;color:var(--green)}
+.welcome .chalk{margin:12px auto 18px;width:60px}
+.welcome p{font-size:15px;font-weight:700}
+/* screen 2 */
+.body-wrap{background:var(--soft);border-radius:16px;padding:10px;display:flex;justify-content:center}
+.stat{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0}
+.stat b{color:var(--green)}
+.praise{background:var(--soft);border-left:3px solid var(--gold);padding:8px 10px;border-radius:6px;font-size:12px}
+/* screen 3 */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--text)}
+.chip.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.memo{border:1px dashed var(--green);border-radius:12px;padding:10px;min-height:110px;font-size:12.5px;background:var(--surface)}
+/* screen 4 */
+.card{background:var(--soft);border-radius:14px;padding:10px 12px}
+.card b{display:block;font-size:13px;color:var(--green)}
+.card span{font-size:12px}
+.why{font-size:12px;border-top:2px solid var(--gold);padding-top:8px}
+.extra{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .welcome .chalk{animation:draw 1.2s ease-out both}
+  @keyframes draw{from{width:0}to{width:60px}}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">HONNE</div>
+  <span class="chalk"></span>
+  <p class="vision">頑張る女性が当たり前に抱えている諦めを見える化し、身体も、競技も、おしゃれも、全部追い求めていい世の中をつくる。</p>
+  <p class="slogan">仕方ないで終わらせない。</p>
+</header>
+
+<main class="screens">
+  <figure>
+    <div class="phone"><div class="bar"><span></span></div>
+      <div class="screen welcome">
+        <div class="wm">HONNE</div>
+        <span class="chalk"></span>
+        <p>仕方ないで<br>終わらせない。</p>
+        <p class="sub">あなたの身体と本音から、<br>似合う一着を一緒に見つけます。</p>
+        <div class="btn">スキャン結果を見る</div>
+      </div>
+    </div>
+    <figcaption><strong>はじめる</strong>店舗でスキャンした後、アプリを開くとこの画面に。白い余白とグリーンの白線で、ピッチに立つ前のような気持ちをつくります。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone"><div class="bar"><span></span></div>
+      <div class="screen">
+        <h2>あなたの身体</h2>
+        <div class="body-wrap">
+          <svg width="120" height="170" viewBox="0 0 120 170" aria-label="体型シルエット">
+            <circle cx="60" cy="22" r="14" fill="var(--green)" opacity=".85"/>
+            <path d="M30 48 Q60 40 90 48 L84 100 Q60 106 36 100 Z" fill="var(--green)" opacity=".85"/>
+            <path d="M38 102 L54 104 L52 166 L40 166 Z M66 104 L82 102 L80 166 L68 166 Z" fill="var(--green)" opacity=".85"/>
+            <line x1="22" y1="48" x2="98" y2="48" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="30" y1="122" x2="58" y2="122" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="stat"><span>肩幅</span><b>41.5cm</b></div>
+          <div class="stat"><span>ウエスト</span><b>66.0cm</b></div>
+          <div class="stat"><span>太もも</span><b>56.0cm</b></div>
+        </div>
+        <div class="praise">肩と脚の筋肉は、積み重ねてきた練習の証。これを活かすスーツを探しましょう。</div>
+      </div>
+    </div>
+    <figcaption><strong>スキャン結果</strong>数字は「平均との比較」ではなく「あなたの特徴」として見せます。ゴールドの線は気になる部位だけに。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone"><div class="bar"><span></span></div>
+      <div class="screen">
+        <h2>本音を教えてください</h2>
+        <p class="sub">気になること、なりたい自分。なんでも大丈夫です。</p>
+        <div class="chips">
+          <span class="chip on">肩幅をすっきり見せたい</span>
+          <span class="chip on">太ももが入るパンツ</span>
+          <span class="chip">動きやすさ重視</span>
+          <span class="chip">華奢に見せたい</span>
+          <span class="chip">スーツ以外も知りたい</span>
+        </div>
+        <div class="memo">会見のときに写真で肩ががっしり見えるのが嫌。でも窮屈なのも苦手で、移動のバスでも楽に座れるのがいい。</div>
+        <div class="btn">本音を伝える</div>
+      </div>
+    </div>
+    <figcaption><strong>本音を書く</strong>HONNEの一番の独自性。選ぶだけでも、自由に書いてもOK。フランクだけど丁寧な距離感の言葉づかいに。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone"><div class="bar"><span></span></div>
+      <div class="screen">
+        <h2>あなたへの提案</h2>
+        <div class="card"><b>ジャケット</b><span>細めのラペル、深めのVゾーン。視線を縦に流して肩まわりをすっきり。</span></div>
+        <div class="card"><b>パンツ</b><span>腿にゆとり、裾に向けて細くなるテーパード。ストレッチ素材で座っても楽。</span></div>
+        <div class="card"><b>色</b><span>チャコールグレー。写真で引き締まって見えます。</span></div>
+        <p class="why">似合う理由：あなたの「肩をすっきり」と「窮屈は苦手」を両方かなえる組み合わせです。</p>
+        <p class="extra">普段の服でも、Vネックと縦ラインが味方です。</p>
+      </div>
+    </div>
+    <figcaption><strong>提案</strong>体型データと本音から、理由つきで提案。最後にスーツ以外の服選びのヒントも添えます。</figcaption>
+  </figure>
+</main>
+</body>
+</html>
